@@ -4,8 +4,8 @@
 
 | 用途 | 仓库中的依据 | 安装范围 |
 | --- | --- | --- |
-| Python 图像与信号处理 | [项目依赖](pyproject.toml) 和 [锁定版本](uv.lock) | uv 安装 Pillow、NumPy、SciPy。选择 `-Vision` 时增加 OpenCV 和 ONNX Runtime。 |
-| 视频解码、编码与探测 | [安装脚本](scripts/install.ps1) | FFmpeg 和 FFprobe 由本机提供。使用 `-InstallTools` 时可能由 WinGet 安装。 |
+| Python 图像与信号处理 | [项目依赖](pyproject.toml) 和 [锁定版本](uv.lock) | uv 安装 Pillow、NumPy、SciPy。选择 `--vision` 时增加 OpenCV 和 ONNX Runtime。 |
+| 视频解码、编码与探测 | [安装脚本](scripts/install.py) 和 [portable-ffmpeg-full](https://pypi.org/project/portable-ffmpeg-full/0.5.0/) | uv 按锁文件取得 Windows x64 的配套程序，解包在工具目录的 `.venv`。构建来源和许可见[上游说明](https://pypi.org/project/portable-ffmpeg/0.5.0/)及包内随附文件。仓库不打包这些二进制文件。 |
 | 透明动效 | [Node 依赖](.agents/skills/07-字幕与视觉包装/anime-hyperframes/package.json) 和 [锁文件](.agents/skills/07-字幕与视觉包装/anime-hyperframes/package-lock.json) | 可选。HyperFrames 0.10.43 和 GSAP 3.15.1 由 npm 安装。锁文件含 registry.npmmirror.com 下载地址。三个嵌套入口转到本机安装的依赖文档。 |
 | 参数化建模 | [Sculta 使用说明](.agents/skills/08-AI与三维制作/sculta/SKILL.md) | 可选。上游 [sculta-3d](https://github.com/wrong-nebula/sculta) 0.4.6 的包清单标注 GPL-3.0-or-later。本项目不附带其 WASM 或 JavaScript 程序。 |
 | 三维场景 | [Blender 说明](.agents/skills/08-AI与三维制作/anime-blender/SKILL.md) | 可选。另行准备技能指定的便携版。 |

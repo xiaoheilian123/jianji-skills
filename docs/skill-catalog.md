@@ -37,14 +37,14 @@
 | 技能与入口 | 准备什么 | 可以拿到什么 | 使用条件 |
 | --- | --- | --- | --- |
 | [剧情找镜头](../.agents/skills/02-素材管理/story-shot-finder/SKILL.md)<br>`story-shot-finder` | 人物、事件或台词，原片或字幕 | 原片文件、集数、起止时间和核实依据 | 只要位置时停在时间码。字幕命中后仍要核对画面。`shots rank` 可按色相、明暗布局和已核实的主体信息[排序候选](../.agents/skills/02-素材管理/story-shot-finder/references/构图与色彩匹配.md)，标出缺失项。可同时比较前后镜的亮区位置、运动方向、景别变化和遮挡阶段。 |
-| [漫剪素材库](../.agents/skills/02-素材管理/anime-asset-library/SKILL.md)<br>`anime-asset-library` | 技巧样片收录，或作品、人物与动作、时长或版本条件 | [样片发布回执和手法链接](../.agents/skills/02-素材管理/anime-asset-library/references/技巧样片.md)、候选与依据、素材版本、标签清单或验收记录 | 仅通过本机 HTTP 服务查库。先查本机索引，已发布版本以正式库为准。只查候选时只读，连接失败不自动切换库。按画风、原画细节和运动余量分组，分开记录片源限制和待核项。 |
+| [漫剪素材库](../.agents/skills/02-素材管理/anime-asset-library/SKILL.md)<br>`anime-asset-library` | 离线查分类、标注及检索，或按作品、人物与动作、时长或版本查库 | [样片发布回执和手法链接](../.agents/skills/02-素材管理/anime-asset-library/references/技巧样片.md)、候选与依据、素材版本、标签清单或验收记录 | [离线标签](../.agents/skills/02-素材管理/anime-asset-library/references/离线标签.md)可按人和区间记录，无需帧库。正式查库通过本机 HTTP 服务。先查本机索引，已发布版本以正式库为准。只查候选时只读，连接失败不自动切换库。按画风、原画细节和运动余量分组，分开记录片源限制和待核项。 |
 | [素材裁切与归档](../.agents/skills/02-素材管理/source-clip-extractor/SKILL.md)<br>`source-clip-extractor` | 确认的原片区间或要找的可复用片段 | 独立片段、原片位置，按需提取原声或同步字幕 | 先核对已有素材。登记和速览沿用现有索引，入库按版本验收 |
 
 **按目的区分**　查“这句对白在哪一集”用剧情找镜头。查“库里有哪些版本”用素材库。要“裁出这段并保留原声”用素材裁切。组合检索时，动作须由指定人物完成。
 
 **素材验收**　成片认可后先列新增素材，由用户[逐版确认](../.agents/skills/02-素材管理/anime-asset-library/SKILL.md#素材验收与登记)。[存量素材](../.agents/skills/02-素材管理/anime-asset-library/SKILL.md#存量素材)可按作品或批次勾选，跨批确认。上传另需授权。
 
-**打标与复核**　每批开始和交付前用 [`assetctl.py tags`](../.agents/skills/02-素材管理/anime-asset-library/SKILL.md#打标先同步正式词表)核对正式词表的版本、修订号和摘要。只生成文件夹标签表也用正式 UUID，无法核实最新版时暂停打标。用户在网页手工保存的标签直接生效，AI 生成或导入的候选标签须另行复核。
+**打标与复核**　默认用内置 7 类、768 词，私有扩展及记录留在工具目录的 `.local/`。按正式库要求打标时，每批开始和交付前用 [`assetctl.py tags`](../.agents/skills/02-素材管理/anime-asset-library/SKILL.md#打标先同步正式词表)核对正式词表的版本、修订号和摘要。只生成正式标签表也用正式 UUID，无法核实最新版时暂停打标。用户在网页手工保存的标签直接生效，AI 生成或导入的候选标签须另行复核。
 
 ## 03 基础剪辑手法
 

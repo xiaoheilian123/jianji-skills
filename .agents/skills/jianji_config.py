@@ -65,6 +65,15 @@ def load_config(root=ROOT):
     tools["python"] = tools["python"] or Path(sys.executable)
     tools["vision_python"] = tools["vision_python"] or tools["python"]
     tools["grade_python"] = tools["grade_python"] or tools["vision_python"]
+    # Read only. Only the installer may unpack the locked Windows payload.
+    if not tools["ffmpeg_dir"]:
+        wheel = root / ".venv/Lib/site-packages/portable_ffmpeg"
+        if wheel.is_dir():
+            bins = list((wheel / "binaries").glob("windows-amd64-*"))
+            if len(bins) > 1:
+                raise ValueError("检测到多套环境内媒体工具，请用 tools.ffmpeg_dir 指定一套")
+            # An incomplete installation must not silently borrow system tools.
+            tools["ffmpeg_dir"] = bins[0] if bins else wheel / "binaries"
     tools["font_dir"] = tools["font_dir"] or Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
     tools["blender"] = tools["blender"] or root / ".runtime/blender/blender-4.5.18-windows-x64"
     audio = cfg["audio"]
@@ -90,10 +99,15 @@ def describe():
     """Inspect configured files only. No network probes or output directory creation."""
     tools = CONFIG["tools"]
     folder = tools["ffmpeg_dir"]
-    found = {}
-    for name in ("ffmpeg", "ffprobe"):
-        found[name] = (shutil.which(name, path=str(folder)) if folder else
-                       shutil.which(name) or shutil.which(name, path=str(ROOT / ".runtime/ffmpeg/bin")))
+    names = ("ffmpeg", "ffprobe")
+    if folder:
+        found = {name: str(folder / (name + ".exe")) if (folder / (name + ".exe")).is_file() else None
+                 for name in names}
+    else:
+        # Older checkouts can still supply the pair without a wheel.
+        found = {name: shutil.which(name) for name in names}
+        if not all(found.values()) or len({Path(p).parent for p in found.values()}) != 1:
+            found = {name: shutil.which(name, path=str(ROOT / ".runtime/ffmpeg/bin")) for name in names}
     paths = CONFIG["paths"]
     return dict(**CONFIG, detected=dict(
         **found, config=(ROOT / "jianji.local.toml").is_file(),

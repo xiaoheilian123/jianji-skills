@@ -24,7 +24,8 @@ class ProjectInstallTests(unittest.TestCase):
         self.text = b"---\nname: jianji\n---\n"
         (self.source / self.template).parent.mkdir(parents=True)
         (self.source / self.template).write_bytes(self.text)
-        self.files = {self.template: self.text, "scripts/install.ps1": b"script", "README.md": b"tool"}
+        self.files = {self.template: self.text, "scripts/install.ps1": b"script",
+                      "scripts/install.py": b"bootstrap", "README.md": b"tool"}
         self.enterContext(patch.object(installer.package, "ROOT", self.source))
         self.enterContext(patch.object(installer.package, "collect", side_effect=lambda _: self.files.copy()))
         self.run_tool = self.enterContext(patch.object(installer.subprocess, "run"))
@@ -52,6 +53,25 @@ class ProjectInstallTests(unittest.TestCase):
         self.assertEqual((self.runtime / ".gitignore").read_bytes(), b"*\n")
         for name, data in before.items():
             self.assertEqual((self.project / name).read_bytes(), data)
+
+    def test_project_uses_python_for_setup_and_probe(self):
+        installer.install(self.project, ".agents/skills", vision=True)
+        setup, probe = self.run_tool.call_args_list
+        self.assertEqual(setup.args[0], [sys.executable, "-I", "-B", "-X", "utf8",
+                                         self.runtime / "scripts/install.py", "--vision"])
+        self.assertEqual(setup.kwargs["cwd"], self.runtime)
+        self.assertEqual(probe.args[0][0], self.runtime / ".venv/Scripts/python.exe")
+        self.assertEqual(probe.kwargs["cwd"], self.project)
+        self.assertTrue(setup.kwargs["check"] and probe.kwargs["check"])
+
+    def test_unknown_venv_is_untouched(self):
+        self.install()
+        (self.runtime / ".venv").mkdir()
+        self.run_tool.reset_mock()
+        with self.assertRaises(ValueError):
+            self.install()
+        self.run_tool.assert_not_called()
+        self.assertEqual(list((self.runtime / ".venv").iterdir()), [])
 
     def test_team_checkout_can_restore_runtime(self):
         self.entry.parent.mkdir(parents=True)

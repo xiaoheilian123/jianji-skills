@@ -2,20 +2,19 @@
 
 Jianji Skills 为本地 AI Agent 提供剪辑技能和脚本，适合动漫混剪、剧情短片和音乐卡点。项目采用 [MIT 许可证](LICENSE) 开源。给 Agent 视频、字幕或音乐，它可以帮你找镜头、排分镜、做转场、混音，再用本机工具导出 MP4。
 
-**直接用自己的素材就能剪。** 基础剪辑无需帧库、数据库或额外的服务账号。当前支持 Windows x64 和 PowerShell 7 x64。
+**直接用自己的素材就能剪。** 基础剪辑无需帧库、数据库或额外的服务账号。在 Windows x64 上，基础剪辑只需先准备 [uv](https://docs.astral.sh/uv/getting-started/installation/)。安装器会准备 Python、FFmpeg 和 FFprobe，无需安装 PowerShell 7 或修改系统 PATH。
 
-**23 个剪辑技能 · 101 项独立手法 · 28 种衔接 · 22 套完整剪法 · 3 套开场模板**
+**[7 类素材标签 · 768 个标准词](#离线素材标签) · 23 个剪辑技能 · 101 项独立手法 · 28 种衔接 · 22 套完整剪法 · 3 套开场模板**
 
 ## 一句话安装
 
-把下面第一行替换成本仓库的 GitHub 链接，整段发给能读写本地文件、运行命令的 Agent。
+把下面这段话发给能读写本地文件、运行命令的 Agent。
 
 ```text
-<本仓库的 GitHub 链接>
-请帮我安装 Jianji Skills。先读仓库里的 INSTALL.md，根据当前工作区选择安装位置，不要全局安装。装完用自带示例试剪，告诉我技能入口、预览文件位置和检查结果。
+请帮我安装 https://github.com/yuwei88888/jianji-skills 里的剪辑技能。先读仓库里的 INSTALL.md，根据当前工作区选择安装位置，不要全局安装。装完用自带示例试剪，告诉我技能入口、预览文件位置和检查结果。
 ```
 
-Agent 会按[安装指南](INSTALL.md)准备环境。首次下载依赖通常需要联网，安装缺少的系统工具前会先征求同意。试剪使用自动生成的画面和测试音，无需提供私人素材。
+Agent 会按[安装指南](INSTALL.md)准备环境。首次下载依赖通常需要联网，如果没有 uv，Agent 会先说明并征得你的同意。试剪使用自动生成的画面和测试音，无需提供私人素材。
 
 **怎么知道装好了？** 看到“基础试剪通过”后，打开 Agent 返回的 `preview.mp4`。视频长 4 秒，蓝色画面在第 2 秒左右从右向左换成红色。硬件解码的核验情况见[检查结果说明](INSTALL.md#核对结果)。
 
@@ -23,7 +22,7 @@ Agent 会按[安装指南](INSTALL.md)准备环境。首次下载依赖通常需
 
 > 用这两段视频剪一个 15 秒的竖屏短片。让第一镜的回头动作接上第二镜，保留现场声音。先给我看镜头方案。
 
-[手动安装](#安装) · [让助手剪片](#让助手剪片) · [4 秒实操](#命令行剪出第一段视频) · [怎么选剪法](#剪辑手法怎么选) · [配置](#配置) · [技能目录](#剪辑流程与-skills) · [常见问题](#常见问题) · [参与改进](#参与改进)
+[手动安装](#安装) · [让助手剪片](#让助手剪片) · [4 秒实操](#命令行剪出第一段视频) · [标签分类](#离线素材标签) · [怎么选剪法](#剪辑手法怎么选) · [配置](#配置) · [技能目录](#剪辑流程与-skills) · [常见问题](#常见问题) · [参与改进](#参与改进)
 
 ## 安装
 
@@ -45,25 +44,18 @@ Agent 会按[安装指南](INSTALL.md)准备环境。首次下载依赖通常需
 
 ### 手动独立安装
 
-1. 克隆或下载完整仓库，保留隐藏目录 `.agents/`。
-2. 在同时含有 `README.md`、`scripts/` 和 `uv.lock` 的根目录打开 PowerShell 7 x64。
-3. 按本机情况选择一条命令。
+准备 Windows 10 22H2 或更新版本的 x64 系统和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。下载完整仓库，保留隐藏目录 `.agents/`。在含 `README.md`、`scripts/` 和 `uv.lock` 的目录打开终端，运行一条命令。
 
-```powershell
-# 已经有 uv、ffmpeg 和 ffprobe
-& ./scripts/install.ps1
+```text
+uv run --no-config --managed-python scripts/install.py
 ```
 
-```powershell
-# 缺少工具，且同意使用 WinGet 安装时
-& ./scripts/install.ps1 -InstallTools
-```
+uv 管理 Python 3.12，在工具目录创建独立的 `.venv`，按 [uv.lock](uv.lock) 安装 Pillow、NumPy、SciPy 和成套的 FFmpeg、FFprobe。首次下载依赖需要联网或已有完整缓存。安装器检查编码器、词表和基础环境，然后自动试剪。等到输出“基础试剪通过”和预览路径，再看[检查结果说明](INSTALL.md#核对结果)。
 
-安装程序用 uv 准备 Python 3.12 和独立的 `.venv`，按 [uv.lock](uv.lock) 安装 Pillow、NumPy、SciPy。环境检查后会自动试剪。请等到脚本正常结束，查看“基础试剪通过”及预览路径。个别硬件解码方式不可用时会标为未验证，详情见[验证说明](INSTALL.md#核对结果)。
-
-- 手动安装可参考 [uv 安装说明](https://docs.astral.sh/uv/getting-started/installation/) 和 [FFmpeg 下载入口](https://ffmpeg.org/download.html)。将 `ffmpeg.exe` 和 `ffprobe.exe` 一起放进 PATH 或项目的 `.runtime/ffmpeg/bin/`。建议选带 libx264、AAC 和 qtrle 的构建。
-- 已安装后随时可用 `& ./scripts/check.ps1` 重新检查。需要自动跟踪、抠像等功能再运行 `& ./scripts/install.ps1 -Vision`。抠像模型单独准备。
-- 只运行脚本无需 AI 助手。如果使用助手，请选择能读写本地项目并执行命令的客户端。
+- **已有项目**　从独立的源码目录运行同一命令，末尾加 `--project "已有项目的绝对路径"`。详见[安装指南](INSTALL.md#接入项目)。
+- **环境检查**　在工具目录执行 `.venv\Scripts\python.exe -I -B -X utf8 scripts/install.py --check`，仅检查当前环境。
+- **视觉扩展**　安装命令末尾加 `--vision`，抠像模型按需另备。原有 PowerShell 安装入口仍可选用。
+- **已有机器上的 FFmpeg**　默认优先使用工具目录内的版本。只有想选用另一套时，才需配置 `tools.ffmpeg_dir`。
 
 ## 让助手剪片
 
@@ -82,43 +74,48 @@ Agent 会按[安装指南](INSTALL.md)准备环境。首次下载依赖通常需
 
 新剪和大幅重剪默认先确认方案。说“直接剪”可跳过等待。工程默认在 `项目/作品/主题/`，明确要求归档的片段在 `素材/`。用户提供的原片可以留在原位置。
 
+## 离线素材标签
+
+不用建帧库就能查阅[完整词典](.agents/skills/02-素材管理/anime-asset-library/assets/tags.json)，也可以让 Agent 根据实际画面给自己的素材做标记。可以直接这样说。
+
+> 看我指定的这批视频，用内置分类标出场景、人物动作和时间段，只存本地。然后帮我找出主角在夜景中回头的近景。
+
+| 分类 | 标准词数 | 示例 |
+| --- | ---: | --- |
+| 场景 | 410 | 夜景、教室、樱花、黄昏 |
+| 动作 | 317 | 回头、转身、牵手、奔跑 |
+| 景别与构图 | 12 | 眼部特写、近景、全景 |
+| 剪辑用途 | 11 | 卡点、遮挡转场、情绪铺垫 |
+| 情绪 | 8 | 喜悦、失落、释然 |
+| 镜头 | 7 | 推近、拉远、环绕 |
+| 年龄阶段 | 3 | 幼年、少年、成年 |
+
+在[工具目录](#安装)列出分类，或输入别名“忍泪”查看标准词“强忍泪水”的判定依据。
+
+```text
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py tags categories
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py tags list --category 动作 --query 忍泪
+```
+
+标签工具负责记下和检索观察结果。具体动作须由人或有看片能力的 Agent 确认。人物和动作绑定在同一条记录里，避免把同框另一人的动作算给主角。个人索引和扩展词请保存在工具目录的 `.local/`，不自动上传。详见[添加、检索和扩展标签](.agents/skills/02-素材管理/anime-asset-library/references/离线标签.md)。
+
 ## 命令行剪出第一段视频
 
-用同一段视频的两个区间做一次向左擦入，导出 4 秒、1280×720、30 fps 的预览。**直接运行会使用安装时生成的测试视频。** 想换成自己的素材，只需在第一行的引号里填入视频路径，建议选择至少 6 秒、带声音的片段。
+在[工具目录](#安装)运行下面一行即可重新生成测试素材、渲染 4 秒预览并自动检查。每次会生成新的试剪目录。
 
-在[工具目录](#安装)打开 PowerShell 7，在同一窗口依次执行两段命令。脚本会把视频的绝对路径写入任务目录里的分镜副本，保留仓库中的[示例分镜](examples/first-cut.json)。
-
-```powershell
-$source = ''
-. ./scripts/tools.ps1 -TaskId ('first-cut-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
-
-if (-not $source) {
-    $demo = Get-ChildItem -LiteralPath $settings.paths.temp -Directory -Filter 'install-check-*' |
-        Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    if (-not $demo) { throw '找不到安装试剪目录，请在第一行填入视频路径' }
-    $source = Join-Path $demo.FullName 'input.mp4'
-}
-$source = (Resolve-Path -LiteralPath $source -ErrorAction Stop).Path
-$plan = Join-Path $taskTemp 'first-cut.json'
-$preview = Join-Path $taskTemp 'preview.mp4'
-$edit = Get-Content -LiteralPath './examples/first-cut.json' -Raw -Encoding utf8 | ConvertFrom-Json
-foreach ($clip in $edit.clips) { $clip.source = $source }
-$edit | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $plan -Encoding utf8NoBOM
-
-& $py -I -B -X utf8 $wf shots probe $source
-& $py -I -B -X utf8 $wf edit $plan --check --clip-frames
+```text
+.venv\Scripts\python.exe -I -B -X utf8 scripts/smoke_test.py
 ```
 
-确认预检结果包含 `frames = 120` 和 `clip_frames = [[0,66],[54,120]]`，再导出并检查成片。
+换自己的视频时，在工具目录下新建 `.local/`，复制[示例分镜](examples/first-cut.json)到 `.local/first-cut.json`，把两处 `input.mp4` 改为同一个素材的实际路径。JSON 中推荐用正斜杠，片段建议至少 6 秒且带有声音。预检、导出和检查依次执行，每一步正常后再继续。
 
-```powershell
-& $py -I -B -X utf8 $wf edit $plan $preview
-if ($LASTEXITCODE) { throw '导出失败，请检查上方报错' }
-& $py -I -B -X utf8 $wf review $preview --duration 4 --fps 30 --size 1280x720
-$preview
+```text
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py --task first-cut edit .local/first-cut.json --check --clip-frames
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py --task first-cut edit .local/first-cut.json .local/preview.mp4
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py --task first-cut review .local/preview.mp4 --duration 4 --fps 30 --size 1280x720
 ```
 
-最后一行显示预览路径。打开视频，重点看 **1.8 秒到 2.2 秒**，第二镜应从画面右侧进入，向左铺满。
+预检应返回 `frames = 120`、`clip_frames = [[0,66],[54,120]]`。打开预览，重点看 **1.8 秒到 2.2 秒**，第二镜应从画面右侧进入，向左铺满。
 
 | 成片时间 | 原片区间 | 画面变化 |
 | --- | --- | --- |
@@ -126,7 +123,7 @@ $preview
 | 1.8–2.2 秒 | 第一镜 1.8–2.2 秒，第二镜 3.0–3.4 秒 | 两镜重叠 12 帧，边界向左移动 |
 | 2.2–4.0 秒 | 第二镜 3.4–5.2 秒 | 第二镜占满画面 |
 
-两镜各长 2.2 秒，扣掉 0.4 秒重叠，正好 4 秒。想比较方向，可以在 `$plan` 指向的副本里将 `wipe_left` 改成 `wipe_right`，给 `$preview` 换个新文件名再导出。省略 `audio` 会保留原声，也可以提供覆盖成片时长的总混文件。更多字段见[分镜说明](.agents/skills/03-基础剪辑手法/anime-storyboard-edit/SKILL.md#可重复的顺切预览)。
+两镜各长 2.2 秒，扣掉 0.4 秒重叠，正好 4 秒。想比较方向，可以在 `.local/first-cut.json`里将 `wipe_left` 改成 `wipe_right`，给 `.local/preview.mp4` 换个新文件名再导出。省略 `audio` 会保留原声，也可以提供覆盖成片时长的总混文件。更多字段见[分镜说明](.agents/skills/03-基础剪辑手法/anime-storyboard-edit/SKILL.md#可重复的顺切预览)。
 
 `review` 会尝试完整软件和硬件解码。请核对退出码、`ok` 和 `decode_check.ok`。缺少硬件支持时可能已有可播放的 MP4，但相应解码结果仍待验证。技术预览与作品的[正式审片流程](.agents/skills/01-导演与策划/anime-edit-director/references/创意验收.md)分开记录。
 
@@ -169,13 +166,7 @@ projects = "../项目"
 
 ### 独立使用
 
-在仓库根目录执行一次。已有配置会保留。
-
-```powershell
-if (-not (Test-Path -LiteralPath './jianji.local.toml')) {
-    Copy-Item -LiteralPath './jianji.example.toml' -Destination './jianji.local.toml'
-}
-```
+需要自定义时，将根目录的 [配置示例](jianji.example.toml) 复制为 `jianji.local.toml`。若该文件已经存在，保留已有设置。
 
 编辑 `jianji.local.toml`，例如把常用目录放在仓库根目录下。
 
@@ -200,11 +191,8 @@ enabled = false
 
 两种安装方式都在各自的[工具目录](#安装)运行下面的命令，核对实际路径、工具和帧库开关。
 
-```powershell
-. ./scripts/tools.ps1
-$settings.paths
-$settings.detected
-$settings.library
+```text
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py env
 ```
 
 - **文件与缓存**　`paths.temp` 放任务中间文件，`paths.cache` 放工具缓存。明确指定的素材优先，已有工程不会自动搬迁。
@@ -216,7 +204,7 @@ $settings.library
 
 | 功能 | 除基础安装外还需准备 |
 | --- | --- |
-| [自动人像抠像](.agents/skills/03-基础剪辑手法/anime-visual-effects/references/自动人像抠像.md) | 运行 `& ./scripts/install.ps1 -Vision` 安装视觉依赖，另备 RVM 模型。 |
+| [自动人像抠像](.agents/skills/03-基础剪辑手法/anime-visual-effects/references/自动人像抠像.md) | 给安装命令追加 `--vision` 安装视觉依赖，另备 RVM 模型。 |
 | [补帧和超分辨率](.agents/skills/09-精修与质量控制/anime-edit-polish/references/画质增强与选择性补帧.md#运行条件) | 补帧需要视觉扩展，超分还要准备两份匹配版本的 Anime4K 文件。 |
 | [中文配音](.agents/skills/06-声音设计/anime-voice-tts/SKILL.md#环境和复验) | 另备 GPT-SoVITS 引擎、依赖和授权音色。用配音脚本核验资源，再试听一条短句。 |
 | [透明动效](.agents/skills/07-字幕与视觉包装/anime-hyperframes/references/runtime.md) | 需要 Node.js、npm 和技能目录内安装的 HyperFrames 依赖。 |
@@ -238,7 +226,7 @@ $settings.library
 | [漫剪导演](.agents/skills/01-导演与策划/anime-edit-director/SKILL.md) <br>`anime-edit-director` | 先做一版 30 秒的镜头方案。 | 安排段落、转场和声音，交付分镜或按约定制作成片。 |
 | [剧情找镜头](.agents/skills/02-素材管理/story-shot-finder/SKILL.md) <br>`story-shot-finder` | 找出人物说完话抬眼的瞬间。 | 定位集数、原片时间码与候选镜头。 |
 | [素材裁切](.agents/skills/02-素材管理/source-clip-extractor/SKILL.md) <br>`source-clip-extractor` | 截出 15 到 22 秒并带上字幕。 | 裁出视频、原声或字幕，记录源区间。 |
-| [素材库客户端](.agents/skills/02-素材管理/anime-asset-library/SKILL.md) <br>`anime-asset-library` | 查角色转身的已入库片段。 | 按条件检索和核对版本，需要另行部署帧库。 |
+| [素材库客户端](.agents/skills/02-素材管理/anime-asset-library/SKILL.md) <br>`anime-asset-library` | 查动作分类，标出人物回头的时间段。 | 离线分类、私有索引和按人检索。正式打标与版本管理需另行部署帧库。 |
 | [分镜与时间线](.agents/skills/03-基础剪辑手法/anime-storyboard-edit/SKILL.md) <br>`anime-storyboard-edit` | 把两镜的重叠缩到 8 帧。 | 预检帧界、编排图层，渲染分镜。 |
 | [运镜与变速](.agents/skills/03-基础剪辑手法/anime-motion-design/SKILL.md) <br>`anime-motion-design` | 在抬眼前放慢推近。 | 设计运动轨迹、速度曲线和交接。 |
 | [逐镜调色](.agents/skills/03-基础剪辑手法/anime-color-grading/SKILL.md) <br>`anime-color-grading` | 统一两段夜景，保留面部暖色。 | 分析光色，提供逐镜调色参数或处理结果。 |
@@ -269,7 +257,7 @@ HyperFrames 扩展还保留 [动效制作](.agents/skills/07-字幕与视觉包�
 
 **助手没识别出技能怎么办？** 项目内安装后先刷新技能列表，或让助手读安装器报告的 `jianji/SKILL.md`。只有入口、没有 `.jianji/` 时，请它按 [安装指南](INSTALL.md)在本机补装。独立使用本仓库时，先读 [AGENTS.md](AGENTS.md)，再指定[导演入口](.agents/skills/01-导演与策划/anime-edit-director/SKILL.md)。
 
-**为什么找不到视频？** 如果清理过试剪目录，请在第一行填入自己的视频路径。在试剪窗口运行 `Test-Path -LiteralPath $source`，确认结果为 `True`。路径里有空格时保留引号。更换素材后重新执行第一段命令，让探测和两个分镜都指向同一份视频。
+**为什么找不到视频？** 检查分镜中每个 `source` 是否仍指向实际文件。相对路径从分镜文件所在目录开始解析。
 
 **预检通过但没有 MP4？** `--check` 只做预检。导出时去掉该参数，并提供一个尚不存在的输出文件名。输出所在文件夹需要已经存在。
 

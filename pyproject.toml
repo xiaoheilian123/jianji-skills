@@ -3,6 +3,7 @@ name = "jianji-portable"
 version = "1.0.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "portable-ffmpeg-full==0.5.0",
     "Pillow==13.0.0",
     "numpy==2.5.5",
     "scipy==1.18.1",

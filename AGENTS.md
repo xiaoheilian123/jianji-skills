@@ -8,9 +8,9 @@
 
 若有本地 Wiki 则先查相关记录，再按[配置说明](docs/configuration.md)读取根目录 `jianji.local.toml` 和默认值。缺少配置时直接离线工作。用户本次指定的素材和参数优先，目录配置不扩大取材授权。下文 `项目/`、`素材/` 分别指 `paths.projects`、`paths.assets`，原片和额外片段从 `paths.sources` 和 `paths.external_assets` 按需查找。不能根据旧案例猜盘符或改变既有工程引用。
 
-在新任务进程中执行 `. ./scripts/tools.ps1 -TaskId 任务标识`，检查 `$settings` 和设备空间。中间文件使用 `$taskTemp`，工具缓存放在 `$toolCache` 下按工具分目录。无权写入时先说明，不回退系统临时目录。仅做检查时省略任务标识。
+在工具目录用 `.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py env` 检查配置，另查磁盘空间。处理媒体时在子命令前加 `--task 任务名`。用 `--task 任务名 env` 查看 `task.temp` 和 `task.cache`，中间文件放前者，工具缓存按工具分目录放后者。每次调用都传相同的任务名。已有 PowerShell 示例中的 `& $py -I -B -X utf8 $wf` 可以替换为上述 Python 入口，专项脚本用同一解释器，按 `env` 报告传入路径。
 
-`library.enabled` 默认关闭。未启用时跳过所有帧库连接、查词表、对账、发布、共享和工程锁操作，不要求服务启动或安装数据库。只做供材剪辑、归档到本机或学习收录可继续，明确需要在线能力时说明缺口。主动查样还需 `auto_query_samples`，样片共享还需 `auto_publish_samples`。关闭署名时不加 Logo，现有成片的已锁定内容照旧保留。
+`library.enabled` 默认关闭。未启用时跳过所有帧库连接、查询正式词表、对账、发布、共享和工程锁操作，不要求服务启动或安装数据库。只做供材剪辑、归档到本机或学习收录可继续，明确需要在线能力时说明缺口。主动查样还需 `auto_query_samples`，样片共享还需 `auto_publish_samples`。关闭署名时不加 Logo，现有成片的已锁定内容照旧保留。
 
 ## 用用户提供的素材剪辑
 
@@ -28,7 +28,7 @@
   - [anime-edit-director](.agents/skills/01-导演与策划/anime-edit-director/SKILL.md) · 逐段查手法、先设计再选镜、逐处转场、样片与音效匹配、双人独立审片和正式交付、抖音文案。关键镜默认由 Agent 自主比选，按需交用户决定。
 - **02-素材管理**
   - [story-shot-finder](.agents/skills/02-素材管理/story-shot-finder/SKILL.md) · 剧情、对白、集数与原片时间码
-  - [anime-asset-library](.agents/skills/02-素材管理/anime-asset-library/SKILL.md) · 按授权查库、打标、验收和恢复版本，关联与发布技巧样片
+  - [anime-asset-library](.agents/skills/02-素材管理/anime-asset-library/SKILL.md) · 离线浏览、标注和检索 7 类标签，按授权查库、正式打标、验收和恢复版本，关联与发布技巧样片
   - [source-clip-extractor](.agents/skills/02-素材管理/source-clip-extractor/SKILL.md) · 裁切或复用片段、原声、字幕与归档
 - **03-基础剪辑手法**
   - [anime-storyboard-edit](.agents/skills/03-基础剪辑手法/anime-storyboard-edit/SKILL.md) · 分镜与逐处转场设计、成片帧界、时间线与段落组合、整幕缩景嵌套。记录稳定镜头 ID 和跨镜依赖，支持按帧试剪与压前摘要。
@@ -84,7 +84,8 @@
 - 只查镜头时给出源文件、集数、起止时间和核实状态。找可复用片段默认裁出或复用独立视频，明确只记位置或不裁切时按要求停止。获准归档时登记原片位置，验收入库后[更新清单和速览](.agents/skills/02-素材管理/source-clip-extractor/SKILL.md#入库时自动更新速览)，交付附速览。
 - 明确使用帧库时，剪辑端只通过本机 HTTP 调用已配置的帧库服务，不启动服务端解释器，连接失败不自动切换库。业务实现、迁移和凭据由帧库维护。分镜和取材前查本机索引，人物和动作匹配同一人，已发布版以正式库为准。仅查询时只读，列候选和依据。
 - [素材验收](.agents/skills/02-素材管理/anime-asset-library/SKILL.md#素材验收与登记)与成片确认分开。要求归档且成片通过后，只列新增素材预览。新剪由用户逐版勾选，存量可全选、按作品或批次选择及跨批确认。仅确认保留的版本可登记待办和 AI 取证打标，上传另需授权。未确认、跳过和重剪版本不沿用许可。
-- [打标或补标](.agents/skills/02-素材管理/anime-asset-library/SKILL.md#打标先同步正式词表)时，每批开始和交付前用 `assetctl.py tags` 核对正式词表版本、修订号和摘要。仅生成标签表也用正式 UUID，无法核实时暂停。用户手工保存的标签直接生效，AI 和导入候选须另行复核。
+- [离线标签](.agents/skills/02-素材管理/anime-asset-library/references/离线标签.md)可直接查现成分类。明确要求本地打标时，只处理用户授权的素材和版本，核实画面后写入私有索引。不得自动上传。
+- [正式打标或补标](.agents/skills/02-素材管理/anime-asset-library/SKILL.md#打标先同步正式词表)时，每批开始和交付前用 `assetctl.py tags` 核对正式词表版本、修订号和摘要。仅生成正式标签表也用正式 UUID，无法核实时暂停。用户手工保存的标签直接生效，AI 和导入候选须另行复核。
 
 ## 2. 创作与交付
 

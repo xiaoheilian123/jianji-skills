@@ -12,7 +12,7 @@ cache = "./cache"
 python = ""                        # 未指定时沿用启动解释器，迁移包优先 .venv
 vision_python = ""                 # 视觉扩展，默认沿用 python
 grade_python = ""                  # 调色扩展，默认沿用 vision_python
-ffmpeg_dir = ""                    # 自动检查 PATH 和 .runtime/ffmpeg/bin
+ffmpeg_dir = ""                    # 默认使用 .venv 里的 FFmpeg 与 FFprobe，可指定另一对工具所在目录
 font_dir = ""                      # 默认系统字体目录
 blender = ""                       # 含 blender.exe 与 portable/ 的安装目录
 

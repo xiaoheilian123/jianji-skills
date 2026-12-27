@@ -1,20 +1,18 @@
 # 配置与离线剪辑
 
-首次安装按 [README](../README.md) 准备 Windows x64、Python 3.12 和一对可用的 FFmpeg、FFprobe。直接提供本地视频和音乐即可剪辑。默认不连接帧库、不共享样片、不附加个人署名或固定话题。没有外部素材目录、音效索引、配音模型或 Blender 也可以做基础剪辑。
+首次安装按 [README](../README.md) 在 Windows x64 上准备 uv，安装器会管理 Python 3.12 和配套的 FFmpeg、FFprobe。直接提供本地视频和音乐即可剪辑。默认不连接帧库、不共享样片、不附加个人署名或固定话题。没有外部素材目录、音效索引、配音模型或 Blender 也可以做基础剪辑。
 
 ## 检查当前机器
 
-在项目根目录打开 PowerShell。下列检查不连接帧库，也不创建工程。
+在[工具目录](../README.md#安装)执行以下命令，检查配置、工作流和离线词典。仅查看信息不会创建工程或连接帧库。
 
-```powershell
-. ./scripts/tools.ps1
-$settings.paths
-$settings.detected
-$settings.library
-& $py -I -B -X utf8 $wf edit --help
+```text
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py env
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py edit --help
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py tags categories
 ```
 
-`detected` 表示找到了哪些文件和目录，不代表模型、服务或编码已经通过实测。需要操作媒体时在独立的 PowerShell 进程里改用 `. ./scripts/tools.ps1 -TaskId '本次任务名'`，为每个任务使用不同的名称。这会把本进程及子进程的 TEMP、TMP、TMPDIR 设为 `paths.temp/本次任务名`。用 `$taskTemp` 保存中间文件，工具专用缓存放在 `$toolCache` 下的对应子目录。脚本不会更改系统或用户级环境变量。
+`detected` 表示找到了文件或目录。安装自检和试剪单独验证编码与解码。操作媒体时在子命令前加 `--task 任务名`。例如 `scripts/jianji.py --task first-cut env` 会创建并显示本次的 `task.temp` 和 `task.cache`。工具用前者为子进程设置 TEMP、TMP、TMPDIR，缓存按工具分目录保存在后者。每个任务用不同名称，每次命令都传本次的任务名。兼容 PowerShell 示例仍可使用 `. ./scripts/tools.ps1 -TaskId '任务名'`。
 
 ## 只设置需要的选项
 
@@ -30,9 +28,11 @@ $settings.library
 | `branding` | 启用后使用自选透明 PNG，可指定显示名和 top_right、top_left、bottom_right、bottom_left 四角位置。视频默认右上，封面片名版仍用左上。 |
 | `publishing.hashtags` | 话题名数组，每项不含空格或井号。只控制文案，不授权发布。 |
 
-用户明确指定的文件和命令参数优先，其次为本机配置，再用默认值。配置内相对路径以工作区根目录为准。分镜中的相对路径仍以计划文件为准。FFmpeg 优先使用 `--bin-dir`，其次为 `tools.ffmpeg_dir`，自动检测时查 PATH 和 `.runtime/ffmpeg/bin`。独立调用专项工具时可显式传 `--bin-dir $bin`。旧版工程中的绝对路径保持原样，换机后请核实发行版、时基和源区间再重联。
+用户明确指定的文件和命令参数优先，其次为本机配置，再用默认值。配置内相对路径以工作区根目录为准。分镜中的相对路径仍以计划文件为准。FFmpeg 优先使用 `--bin-dir`，其次为 `tools.ffmpeg_dir`，默认使用工具目录 `.venv` 中的配套程序。没有安装该依赖的旧环境才查 PATH 和 `.runtime/ffmpeg/bin`。独立调用专项工具时可显式传 `--bin-dir` 和 `env` 显示的完整目录。旧版工程中的绝对路径保持原样，换机后请核实发行版、时基和源区间再重联。
 
 ## 可选帧库与样片
+
+[离线标签](../.agents/skills/02-素材管理/anime-asset-library/references/离线标签.md)随项目提供。内置分类不需要连接服务，私有扩展通过 `--extra` 加载，索引与正式库独立。
 
 只有已部署兼容的本机服务时才设置 `[library]` 下的 `enabled = true`。本机、试点和正式库使用各自端口，显式 `--port` 优先。服务端 `JIANJI_HOME` 对应数据根，剪辑端的素材与项目目录应分别为该根下的 `素材/`、`项目/`。参阅[连接说明](../.agents/skills/02-素材管理/anime-asset-library/references/config.md)。不自动改用另一套库。没有帧库时，正式词表、对账、入库、工程锁定与恢复不可用。
 

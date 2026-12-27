@@ -36,6 +36,7 @@
 **/.venv/
 **/.env*
 **/.local/
+*.jsonl
 **/vendor/
 **/jianji.local.toml
 **/jianji.samples.json

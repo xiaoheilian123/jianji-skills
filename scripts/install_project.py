@@ -1,6 +1,7 @@
 """Install the complete toolchain next to a single, project-local agent entry."""
 import argparse
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -58,14 +59,34 @@ def locations(project, skills):
     return runtime, entry
 
 
-def install(project, skills, pwsh, install_tools):
+def clean_env():
+    env = os.environ.copy()
+    for key in ("VIRTUAL_ENV", "UV_PROJECT_ENVIRONMENT", "UV_PROJECT", "UV_WORKING_DIR"):
+        env.pop(key, None)
+    # Some Windows agent shells do not pass this to uv's platform marker check.
+    if not env.get("PROCESSOR_ARCHITECTURE"):
+        env["PROCESSOR_ARCHITECTURE"] = "AMD64"
+    return env
+
+
+def venv_python(root):
+    venv = plain(root / ".venv")
+    if venv.exists():
+        cfg = plain(venv / "pyvenv.cfg")
+        if not cfg.is_file() or not re.search(r"(?m)^version(?:_info)?\s*=\s*3\.12(?:\.|\s*$)",
+                                             cfg.read_text("utf-8-sig")):
+            raise ValueError(f"无法确认 {venv} 是独立的 Python 3.12 虚拟环境，未覆盖")
+    return plain(venv / "Scripts/python.exe")
+
+
+def install(project, skills, pwsh=None, install_tools=False, *, vision=False):
+    # Legacy callers may still pass pwsh and install_tools. The installer uses Python only.
     runtime, entry = locations(project, skills)
     files = package.collect(package.ROOT)
     # This is a private runtime, not another checkout inside the host project's Git history.
     files[".gitignore"] = b"*\n"
     config = plain(runtime / "jianji.local.toml")
-    plain(runtime / ".venv")
-    plain(runtime / ".venv/Scripts/python.exe")
+    venv_python(runtime)
     # Re-running the same version repairs a partial copy without replacing edited files.
     for name, data in files.items():
         dest = plain(runtime / name)
@@ -77,17 +98,15 @@ def install(project, skills, pwsh, install_tools):
         write_once(runtime / name, data)
     if not config.exists():
         write_once(config, CONFIG)
-    command = [pwsh, "-NoProfile", "-NonInteractive", "-File", runtime / "scripts/install.ps1"]
-    if install_tools:
-        command.append("-InstallTools")
-    env = os.environ.copy()
-    for key in ("VIRTUAL_ENV", "UV_PROJECT_ENVIRONMENT", "UV_PROJECT", "UV_WORKING_DIR"):
-        env.pop(key, None)
+    command = [sys.executable, "-I", "-B", "-X", "utf8", runtime / "scripts/install.py"]
+    if vision:
+        command.append("--vision")
+    env = clean_env()
     subprocess.run(command, cwd=runtime, check=True, env=env)
-    python = runtime / ".venv/Scripts/python.exe"
+    python = venv_python(runtime)
     workflow = runtime / ".agents/skills/01-导演与策划/anime-edit-director/scripts/workflow.py"
     subprocess.run([python, "-I", "-B", "-X", "utf8", workflow, "edit", "--help"],
-                   cwd=project, stdout=subprocess.DEVNULL, check=True)
+                   cwd=project, stdout=subprocess.DEVNULL, check=True, env=env)
     locations(project, skills)
     if not entry.exists():
         write_once(entry, files["integration/jianji/SKILL.md"])
@@ -99,10 +118,11 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("project", type=Path)
     cli.add_argument("--skills", choices=SKILL_ROOTS, default=SKILL_ROOTS[0])
-    cli.add_argument("--pwsh", required=True, type=Path)
-    cli.add_argument("--install-tools", action="store_true")
+    cli.add_argument("--pwsh", type=Path, help=argparse.SUPPRESS)
+    cli.add_argument("--install-tools", action="store_true", help=argparse.SUPPRESS)
+    cli.add_argument("--vision", action="store_true")
     args = cli.parse_args()
     try:
-        install(args.project, args.skills, args.pwsh, args.install_tools)
+        install(args.project, args.skills, vision=args.vision)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         sys.exit(f"安装未通过，{error}")

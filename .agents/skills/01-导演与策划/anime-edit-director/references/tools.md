@@ -4,13 +4,14 @@
 
 先确认当前任务范围。只讨论创意不建工程，只定位不裁切。要动手时，用下面的入口在本机执行。在项目根目录运行以下命令，`$root` 指向当前项目的 `.agents/skills`。命令示意中的媒体、工程和输出变量都要先从真实文件、用户输入或任务目录赋值。跨分类的 Python 脚本从[技能路径工具](../../../skill_paths.py)按技能名查找唯一的入口，分类名不参与调用。所有脚本的 `--help` 给出详细参数。
 
-```powershell
-. ./scripts/tools.ps1 -TaskId '本次剪辑'
-$settings   # 当前配置和 detected 文件检查，不访问帧库
-& $py -I -B -X utf8 $wf --help
+优先在[工具目录](../../../../../README.md#安装)调用 [Python 入口](../../../../../scripts/jianji.py)。每个剪辑任务用独立名称，在同一任务的所有命令中重复 `--task` 参数。只查看配置可省略任务参数。
+
+```text
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py --task 本次剪辑 env
+.venv\Scripts\python.exe -I -B -X utf8 scripts/jianji.py workflow --help
 ```
 
-在新任务进程中运行 [tools.ps1](../../../../../scripts/tools.ps1)，为每个任务指定不同的 `-TaskId`。在根目录读取可选的 [配置](../../../../../jianji.example.toml)，相对路径始终以根目录为准。`$py` 为剪辑解释器，`$vision` 用于视觉扩展，`$cv` 用于调色，`$bin` 为 FFmpeg 与 FFprobe 的共用目录。优先使用显式 `--bin-dir`，然后为 `tools.ffmpeg_dir`、PATH 和 `.runtime/ffmpeg/bin`。默认使用 `.venv`，也可参考 [Conda 环境清单](../assets/environment.yml)。独立脚本需要时传入 `--bin-dir $bin`。
+下文 PowerShell 示例中的 `& $py -I -B -X utf8 $wf` 可替换成以上 Python 入口及任务参数。已有 PowerShell 环境也可以先执行 `. ./scripts/tools.ps1 -TaskId '本次剪辑'` 读取[配置](../../../../../jianji.example.toml)。`$py` 为剪辑解释器，`$vision` 用于视觉扩展，`$cv` 用于调色，`$bin` 对应 `tools.ffmpeg_dir`。先用显式 `--bin-dir`，其次为本机配置，再用 `.venv` 内置的一对媒体程序。独立脚本需要时传入 `--bin-dir` 和实际目录。
 
 | 命令 | 实际子程序 | 用途 |
 | --- | --- | --- |

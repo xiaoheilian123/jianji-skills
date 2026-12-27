@@ -12,7 +12,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ".agents/skills"
 CONFIG = ("pyproject.toml", "uv.lock", ".python-version")
-SCRIPTS = ("install.ps1", "check.ps1", "tools.ps1", "package.ps1", "package.py",
+SCRIPTS = ("install.py", "test_install.py", "jianji.py", "test_jianji.py",
+           "install.ps1", "check.ps1", "tools.ps1", "package.ps1", "package.py",
            "install-project.ps1", "install_project.py", "test_install_project.py",
            "smoke_test.py", "test_smoke_test.py")
 MANIFESTS = {"environment.yml", "requirements.txt", "windows-cpu.lock"}
@@ -73,6 +74,9 @@ def validate_links(files):
 
 def validate(files):
     validate_links(files)
+    for resource in ("assets/tags.json", "scripts/local_tags.py", "references/离线标签.md"):
+        if f"{SKILLS}/02-素材管理/anime-asset-library/{resource}" not in files:
+            raise ValueError(f"Missing offline tag resource: {resource}")
     project = tomllib.loads(files["pyproject.toml"].decode("utf-8-sig"))["project"]
     lock = tomllib.loads(files["uv.lock"].decode("utf-8-sig"))
     pinned = {p["name"].lower() + "==" + p["version"] for p in lock["package"]}
