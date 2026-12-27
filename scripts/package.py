@@ -42,7 +42,8 @@ def skill_files(folder):
 
 
 DOCUMENTS = ("AGENTS.md", "README.md", "INSTALL.md", "CONTRIBUTING.md", "THIRD_PARTY.md",
-             "docs/skill-catalog.md", "docs/configuration.md", "examples/first-cut.json",
+             "docs/skill-catalog.md", "docs/configuration.md", "docs/user-guide.md",
+             "examples/first-cut.json",
              "integration/jianji/SKILL.md")
 
 
