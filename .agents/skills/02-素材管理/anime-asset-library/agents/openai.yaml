@@ -1,0 +1,6 @@
+interface:
+  display_name: "漫剪素材库"
+  short_description: "查库与素材验收，收录剪法时按配置复用或发布技巧样片，验证导演看点"
+  default_prompt: "用 $anime-asset-library 先核对帧库已启用，再查本机索引并在帧库核实符合人物和动作条件的正式版本，给出命中依据、片内落点和可用版本。"
+policy:
+  allow_implicit_invocation: true

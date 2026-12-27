@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sculta 三维几何建模"
+  short_description: "根据描述或参考图搭建可编辑的三维道具和零件，导出模型、预览与图纸"
+  default_prompt: "用 $sculta 制作一枚深蓝表盘的金色怀表，保留可调指针，输出 GLB 和四视图。"

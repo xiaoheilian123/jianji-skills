@@ -1,0 +1,36 @@
+{
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "note": "示例光源从左上向右移，保留蓝色与亮部余量。按实片调整光源轨迹。",
+  "clips": [
+    {
+      "source": "镜头.mp4",
+      "start": 0,
+      "end": 2,
+      "effects": {
+        "grade": {
+          "exposure": -0.12
+        },
+        "glow": {
+          "radius": 0.021,
+          "threshold": 0.79,
+          "intensity": 0.19
+        },
+        "lens_flare": {
+          "center": [0.32, 0.16],
+          "axis_center": [0.5, 0.5],
+          "intensity": 0.24,
+          "halo": 0.7,
+          "radius": 0.46,
+          "fade_in": 0.18,
+          "fade_out": 0.3,
+          "keyframes": [
+            { "time": 0.83, "center": [0.365, 0.16], "intensity": 0.9 },
+            { "time": 1.9, "center": [0.42, 0.16], "intensity": 0.53 }
+          ]
+        }
+      }
+    }
+  ]
+}

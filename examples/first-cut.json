@@ -1,0 +1,20 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "clips": [
+    {
+      "source": "input.mp4",
+      "start": 0,
+      "end": 2.2,
+      "transition_out": { "type": "wipe_left", "duration": 0.4 },
+      "note": "第 1.8 秒起，第二镜从右向左擦入。"
+    },
+    {
+      "source": "input.mp4",
+      "start": 3,
+      "end": 5.2,
+      "note": "第 2.2 秒起完全占满画面，保留原声。"
+    }
+  ]
+}

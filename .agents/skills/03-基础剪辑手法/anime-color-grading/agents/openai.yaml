@@ -1,0 +1,4 @@
+interface:
+  display_name: "色彩设计与逐镜调色"
+  short_description: "从选镜开始规划光色，按场景和人物逐镜调色，复核切点和肤色"
+  default_prompt: "请用 $anime-color-grading 按音乐和光源设计全片色彩，分别调整各场景与人物，核对相邻镜头。"

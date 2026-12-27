@@ -1,0 +1,3 @@
+interface:
+  display_name: "剧情找镜头"
+  short_description: "通过剧情、台词、动作与连续画面，在本地原片中定位镜头和时间码"

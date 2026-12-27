@@ -1,0 +1,10 @@
+name: jianji
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - Pillow==13.0.0
+      - numpy==2.5.5
+      - scipy==1.18.1

@@ -1,0 +1,85 @@
+{
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "note": "同源两层从同一帧起播。先见斜线，随后双环扩散，再由清晰层接管。原色，开缝时轻提曝光。",
+  "clips": [
+    {
+      "source": "镜头.mp4",
+      "start": 0,
+      "end": 2,
+      "mask": {
+        "type": "quad",
+        "keyframes": [
+          { "time": 0, "points": [ [-0.01, 1.009], [1.01, -0.011], [1.01, -0.009], [-0.01, 1.011] ] },
+          { "time": 0.33, "points": [ [-0.01, 0.997], [1.01, -0.023], [1.01, 0.003], [-0.01, 1.023] ] },
+          { "time": 0.5, "points": [ [-0.01, 0.85], [1.01, -0.17], [1.01, 0.15], [-0.01, 1.17] ] },
+          { "time": 0.67, "points": [ [-0.01, 0.2], [1.01, -0.82], [1.01, 0.8], [-0.01, 1.82] ] },
+          { "time": 0.966666667, "points": [ [-0.01, -0.02], [1.01, -1.04], [1.01, 1.02], [-0.01, 2.04] ] }
+        ]
+      },
+      "effects": {
+        "radial_blur": {"distance": 0.17, "samples": 13, "start": 0.35, "fade_in": 0.45, "end": 1.8, "fade_out": 0.2},
+        "iris": {
+          "rings": 2,
+          "spacing": 0.18,
+          "blur": 0,
+          "width": 0.028,
+          "glow": 0.33,
+          "shadow": 0.28,
+          "magnify": 0.64,
+          "keyframes": [
+            { "time": 0, "progress": 0 },
+            { "time": 0.29, "progress": 0 },
+            { "time": 0.97, "progress": 0.8 },
+            { "time": 1.62, "progress": 1 }
+          ]
+        },
+        "exposure_curve": {
+          "keyframes": [
+            { "time": 0, "exposure": 0 },
+            { "time": 0.52, "exposure": 0.55 },
+            { "time": 0.78, "exposure": 0 }
+          ]
+        }
+      }
+    }
+  ],
+  "layers": [
+    {
+      "source": "镜头.mp4",
+      "start": 0,
+      "end": 2,
+      "at": 0,
+      "effects": {
+        "iris": {
+          "mode": "reveal",
+          "width": 0.033,
+          "feather": 0.019,
+          "glow": 0.92,
+          "shadow": 0,
+          "magnify": 0.5,
+          "keyframes": [
+            { "time": 0, "progress": 0 },
+            { "time": 0.84, "progress": 0 },
+            { "time": 1.2, "progress": 0.31 },
+            { "time": 1.8, "progress": 1 }
+          ]
+        },
+        "slices": {
+          "cuts": [
+            23,
+            21,
+            22
+          ],
+          "travel": [
+            8,
+            6,
+            9
+          ],
+          "direction": "alternate"
+        }
+      }
+    }
+  ]
+}

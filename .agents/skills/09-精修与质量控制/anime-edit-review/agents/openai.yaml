@@ -1,0 +1,3 @@
+interface:
+  display_name: "漫剪审片交付"
+  short_description: "从初剪起逐段复核剪法、流畅性与音效取舍，检查声画同步、软硬解码和交付规格"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 三维场景与渲染"
+  short_description: "用本地 Blender 导入模型、调整场景和材质，另存可编辑工程并渲染预览"
+  default_prompt: "用 $anime-blender 把这个 GLB 导入 Blender，另存可编辑工程并渲染一张正面预览。"

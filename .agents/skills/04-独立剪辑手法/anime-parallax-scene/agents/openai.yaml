@@ -1,0 +1,3 @@
+interface:
+  display_name: "纸片分层场景"
+  short_description: "让纸片人物与布景分层入场，按远近控制视差与多幕焦点交接"

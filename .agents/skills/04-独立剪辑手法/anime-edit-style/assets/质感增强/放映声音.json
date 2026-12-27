@@ -1,0 +1,6 @@
+{
+  "duration": 2,
+  "events": [
+    {"source":"机声.wav","track":"effects","start":0,"end":2,"at":0,"gain_db":-9}
+  ]
+}

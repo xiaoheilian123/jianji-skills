@@ -1,0 +1,3 @@
+interface:
+  display_name: "素材裁切归档"
+  short_description: "按角色与动作裁片，登记原片和片段路径，入库自动更新素材速览，支持补剪、原声与字幕"

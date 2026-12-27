@@ -1,0 +1,4 @@
+interface:
+  display_name: "漫剪成片精修"
+  short_description: "保留认可版本的剪法与节奏，按镜头修整画面和字幕，另存并核对两版"
+  default_prompt: "请用 $anime-edit-polish 在这版基础上精修，保留节奏和混音，另存成片并给我看改前改后。"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "人物转身衔接"
+  short_description: "按人物朝向、肩线和动作阶段安排回头快切、转身换场与重音落点"

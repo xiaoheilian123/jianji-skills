@@ -1,0 +1,3 @@
+interface:
+  display_name: "漫剪音乐与原声"
+  short_description: "标拍与分组，编排原声和配乐，检索本地音效并对齐动作，生成分轨与总混"

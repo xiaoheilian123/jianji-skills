@@ -1,0 +1,39 @@
+# 可选。复制为 jianji.local.toml，只保留需要修改的项。路径相对本文件或使用本机绝对路径。
+# Windows 示例使用正斜杠，反斜杠路径请用单引号。目录列表不会触发自动扫描。
+[paths]
+sources = []                       # 原片目录，例如 ["./原片", "./其他片源"]
+external_assets = []               # 额外的只读素材目录
+assets = "./素材"                  # 工作区素材、CSV 与速览
+projects = "./项目"
+temp = "./temp"
+cache = "./cache"
+
+[tools]
+python = ""                        # 未指定时沿用启动解释器，迁移包优先 .venv
+vision_python = ""                 # 视觉扩展，默认沿用 python
+grade_python = ""                  # 调色扩展，默认沿用 vision_python
+ffmpeg_dir = ""                    # 自动检查 PATH 和 .runtime/ffmpeg/bin
+font_dir = ""                      # 默认系统字体目录
+blender = ""                       # 含 blender.exe 与 portable/ 的安装目录
+
+[library]
+enabled = false                    # 仅支持本机回环服务
+local_port = 17865
+test_port = 17866
+live_port = 17868
+auto_query_samples = false         # 导演主动查询技巧样片
+auto_publish_samples = false       # 仅限收录剪法时发布已审核的演示
+
+[audio]
+bgm_dir = ""                       # 默认在 paths.assets 下查找 BGM、音效库、音色
+sfx_dir = ""
+voice_dir = ""
+
+[branding]
+enabled = false
+name = ""
+logo = ""                          # 启用时填写透明 PNG 路径
+position = "top_right"
+
+[publishing]
+hashtags = []                      # 例如 ["动漫混剪"]，不含井号

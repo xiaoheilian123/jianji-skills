@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色动作片段 · 素材库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f4;color:#1f252a;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header,main,.tools{width:min(1480px,93%);margin:auto}header,.tools,.line,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:36px 0 18px;justify-content:space-between}h1{font-size:28px;letter-spacing:.02em;margin:0 0 5px}p{margin:0;color:#5d666d;font-size:14px}
+nav{display:flex;gap:18px}a{text-decoration:none;color:#15645b}a:hover{text-decoration:underline}
+.bar{position:sticky;top:0;background:#f6f6f4f5;border-bottom:1px solid #d9dedc;z-index:2}
+.tools{padding:12px 0;gap:10px}select,input,button{font:inherit;min-height:41px;border:1px solid #cbd2cf;background:white;color:inherit;padding:7px 13px;border-radius:7px}
+input{flex:1;min-width:180px;max-width:520px}button{cursor:pointer}button:hover{background:#e6f0ec}output{margin-left:auto;color:#54615b;font-variant-numeric:tabular-nums}
+main{display:grid;gap:24px 18px;grid-template-columns:repeat(auto-fill,minmax(min(252px,100%),1fr));padding:25px 0 55px}
+article{min-width:0;display:flex;flex-direction:column}article[hidden]{display:none}article:hover h2{color:#12625a}
+.shot{display:grid;position:relative;aspect-ratio:16/9;overflow:hidden;background:#121519;border-radius:9px;align-items:center}
+img{display:block;width:100%;aspect-ratio:16/9}.wide img{aspect-ratio:var(--ratio);height:auto}
+time,em{position:absolute;font:600 12px/1.5 ui-monospace,monospace;color:white;bottom:8px;right:9px;border-radius:4px;background:#101820dd;padding:1px 6px}em{left:9px;right:auto}
+.shot:after{content:"▶";display:grid;place-items:center;position:absolute;color:white;background:#101820a0;width:46px;height:46px;left:50%;top:50%;border-radius:100%;transform:translate(-50%,-50%);opacity:0}
+.shot:hover:after,.shot:focus:after{opacity:1}.line{font-size:13px;color:#5b6668;gap:9px;margin-top:10px}
+code{font-size:13px;color:#087163}h2{margin:5px 0 0;font-size:16px;font-weight:650;overflow-wrap:anywhere}
+.action{color:#3d494a;font-size:14px;margin:2px 0 7px}.other{display:block;font-size:13px;color:#5c666d}
+footer{margin-top:auto;font-size:13px;color:#657372;gap:12px;padding-top:6px;border-top:1px solid #e0e4e1}
+footer span{margin-right:auto}footer a{font-weight:500}.alt{font-weight:bold}
+@media(max-width:680px){header{padding:19px 0 6px}.tools{gap:6px}.tools input{min-width:100%}select{max-width:56%}h1{font-size:23px}.tools *{font-size:13px}main{gap:18px}}
+</style>
+<header><div><h1>角色动作片段</h1><p>${works} 部作品 · ${total} 段原声素材 · 点击画面打开 MP4，缩略图取自动作落点。</p></div>
+<nav><a href="角色动作片段.csv">片段清单 ↗</a><a href="角色动作索引.csv">原片定位 ↗</a></nav></header>
+<div class="bar"><div class="tools"><input type="search" aria-label="搜索片段" placeholder="搜编号、角色、动作，如 角色名 回头">
+<select aria-label="筛选作品"><option value="">全部作品</option>
+$options
+</select><button type="button">重置</button><output aria-live="polite">${total} 段</output></div></div><main>
+$cards
+</main><script>
+const box=document.querySelector('input'), menu=document.querySelector('select'), result=document.querySelector('output'), cards=Array.from(document.querySelectorAll('article'));
+function filter(){
+ const words=box.value.trim().toLowerCase().split(/\s+/);
+ let n=0;
+ for(const el of cards){
+ const ok=(!menu.value||menu.value===el.dataset.title)&&words.every(w=>el.dataset.search.toLowerCase().includes(w));
+ el.hidden=!ok;
+ if(ok)n++;
+ }
+ result.textContent=n?n+' / '+cards.length+' 段':'无匹配片段';
+ window.scrollTo(0,0);
+}
+box.oninput=menu.onchange=filter;
+document.querySelector('button').onclick=()=>{box.value='';menu.value='';filter();box.focus()};
+</script></html>

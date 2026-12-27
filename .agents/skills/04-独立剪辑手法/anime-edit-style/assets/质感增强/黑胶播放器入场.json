@@ -1,0 +1,35 @@
+{
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "note": "保持源镜光色，避让左上角。文字仅作示例。卡片静音，实际音乐沿用主镜或指定总混。",
+  "clips": [
+    {
+      "source": "镜头.mp4",
+      "start": 0,
+      "end": 2
+    }
+  ],
+  "layers": [
+    {
+      "at": 0,
+      "start": 0,
+      "end": 2,
+      "graphic": {
+        "type": "music_player",
+        "text": "Blue Hour",
+        "speed": 85,
+        "width": 0.36
+      },
+      "motion": {
+        "easing": "ease_out",
+        "keyframes": [
+          { "time": 0, "x": -0.34, "opacity": 0 },
+          { "time": 0.32, "x": 0, "opacity": 1 },
+          { "time": 1.72, "opacity": 1 },
+          { "time": 1.966666667, "opacity": 0 }
+        ]
+      }
+    }
+  ]
+}

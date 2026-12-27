@@ -1,0 +1,4 @@
+interface:
+  display_name: "开场设计"
+  short_description: "按模板制作独立片头，适配横竖画幅，可预览或接入指定正片"
+  default_prompt: "用 $anime-intro-design 给这部作品做 Codex 电脑端开场，按正片画幅先出样片。"

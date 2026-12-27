@@ -1,0 +1,3 @@
+interface:
+  display_name: "漫剪生图"
+  short_description: "用 Codex 生成或修改漫剪静帧，核对透明图层，保留提示词和版本"

@@ -1,0 +1,70 @@
+{
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "note": "放映窗先亮后稳定，暖色高光配合轻颗粒，最后收暗。audio 指向独立总混，需保留原声时在混音表另加原声。",
+  "audio": "混音/mix.wav",
+  "clips": [
+    {
+      "source": "镜头.mp4",
+      "start": 0,
+      "end": 2,
+      "mask": {
+        "type": "panel",
+        "mode": "cover",
+        "keyframes": [
+          { "time": 0, "center": [0.5, 0.5], "size": [0.84, 0.84] }
+        ]
+      },
+      "motion": {
+        "keyframes": [
+          { "time": 0, "opacity": 0 },
+          { "time": 0.1, "opacity": 0.02 },
+          { "time": 0.2, "opacity": 1 },
+          { "time": 1.8, "opacity": 1 },
+          { "time": 1.966666667, "opacity": 0 }
+        ]
+      },
+      "effects": {
+        "shake": {
+          "x": 1.1,
+          "y": 1.45,
+          "frequency": 5.3
+        },
+        "defocus": {
+          "radius": 0.009,
+          "end": 0.35,
+          "fade_out": 0.24
+        },
+        "grade": {
+          "contrast": 1.08,
+          "temperature": 0.09,
+          "saturation": 0.94,
+          "exposure": -0.08
+        },
+        "glow": {
+          "radius": 0.024,
+          "threshold": 0.62,
+          "intensity": 0.45
+        },
+        "vignette": {
+          "radius": 0.87,
+          "intensity": 0.39
+        },
+        "exposure_curve": {
+          "keyframes": [
+            { "time": 0, "exposure": 0 },
+            { "time": 0.2, "exposure": 0.63 },
+            { "time": 0.42, "exposure": 0 }
+          ]
+        },
+        "film": {
+          "grain": 3,
+          "scratches": 2,
+          "flicker": 0.027,
+          "seed": 42
+        }
+      }
+    }
+  ]
+}
