@@ -2,6 +2,8 @@
 
 Jianji Skills 为本地 AI Agent 提供剪辑技能和脚本，适合动漫混剪、剧情短片和音乐卡点。项目采用 [MIT 许可证](LICENSE) 开源。给 Agent 视频、字幕或音乐，它可以帮你找镜头、排分镜、做转场、混音，再用本机工具导出 MP4。
 
+友链 · [LINUX DO](https://linux.do/)
+
 **直接用自己的素材就能剪。** 基础剪辑无需帧库、数据库或额外的服务账号。在 Windows x64 上，基础剪辑只需先准备 [uv](https://docs.astral.sh/uv/getting-started/installation/)。安装器会准备 Python、FFmpeg 和 FFprobe，无需安装 PowerShell 7 或修改系统 PATH。
 
 **[7 类素材标签 · 768 个标准词](#离线素材标签) · 23 个剪辑技能 · 101 项独立手法 · 28 种衔接 · 22 套完整剪法 · 3 套开场模板**
